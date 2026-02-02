@@ -1,0 +1,161 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2757
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+<meta charset="UTF-8" />\
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>\
+<title>For Miss Vidhi Kumar \uc0\u55357 \u56470 </title>\
+\
+<style>\
+  body \{\
+    margin: 0;\
+    height: 100vh;\
+    background: linear-gradient(135deg, #1f1c2c, #928dab);\
+    display: flex;\
+    justify-content: center;\
+    align-items: center;\
+    font-family: 'Georgia', serif;\
+    overflow: hidden;\
+  \}\
+\
+  .card \{\
+    background: #fff;\
+    padding: 32px 26px;\
+    border-radius: 22px;\
+    text-align: center;\
+    width: 90%;\
+    max-width: 360px;\
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);\
+    z-index: 2;\
+  \}\
+\
+  h1 \{\
+    font-size: 1.4rem;\
+    color: #b76e79;\
+    margin-bottom: 24px;\
+  \}\
+\
+  button \{\
+    width: 100%;\
+    padding: 14px;\
+    margin-top: 12px;\
+    border-radius: 30px;\
+    border: none;\
+    font-size: 1.05rem;\
+    cursor: pointer;\
+  \}\
+\
+  .yes \{\
+    background: #b76e79;\
+    color: white;\
+  \}\
+\
+  .no \{\
+    background: #f3e1e3;\
+    color: #b76e79;\
+  \}\
+\
+  /* Floating hearts */\
+  .heart \{\
+    position: absolute;\
+    bottom: -20px;\
+    color: rgba(255,255,255,0.7);\
+    font-size: 18px;\
+    animation: floatUp 6s linear infinite;\
+  \}\
+\
+  @keyframes floatUp \{\
+    from \{ transform: translateY(0); opacity: 1; \}\
+    to \{ transform: translateY(-120vh); opacity: 0; \}\
+  \}\
+</style>\
+</head>\
+\
+<body>\
+\
+<audio id="bgMusic" loop>\
+  <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-piano-melody-224.mp3" type="audio/mpeg">\
+</audio>\
+\
+<div class="card" id="app">\
+  <h1>Miss Vidhi Kumar,<br>will you be my Valentine? \uc0\u55357 \u56469 </h1>\
+  <button class="yes" onclick="finalYes()">Yes \uc0\u10024 </button>\
+  <button class="no" onclick="stepTwo()">No</button>\
+</div>\
+\
+<script>\
+const app = document.getElementById("app");\
+const music = document.getElementById("bgMusic");\
+\
+/* Floating hearts generator */\
+setInterval(() => \{\
+  const heart = document.createElement("div");\
+  heart.className = "heart";\
+  heart.innerHTML = "\uc0\u10084 ";\
+  heart.style.left = Math.random() * 100 + "vw";\
+  heart.style.fontSize = Math.random() * 10 + 14 + "px";\
+  document.body.appendChild(heart);\
+  setTimeout(() => heart.remove(), 6000);\
+\}, 400);\
+\
+function vibrate() \{\
+  if (navigator.vibrate) navigator.vibrate(80);\
+\}\
+\
+function stepTwo() \{\
+  vibrate();\
+  app.innerHTML = `\
+    <h1>Are you absolutely sure, Miss Kumar? \uc0\u55357 \u56844 </h1>\
+    <button class="yes" onclick="stepThree()">Yes</button>\
+    <button class="no" onclick="goBack()">No</button>\
+  `;\
+\}\
+\
+function stepThree() \{\
+  vibrate();\
+  app.innerHTML = `\
+    <h1>\
+      So\'85 that means YES<br>\
+      to being my Valentine, Miss Vidhi Kumar? \uc0\u55357 \u56470 \
+    </h1>\
+    <button class="yes" onclick="finalYes()">Yes \uc0\u10024 </button>\
+    <button class="yes" onclick="finalYes()">Yes, obviously \uc0\u55357 \u56847 </button>\
+  `;\
+\}\
+\
+function goBack() \{\
+  app.innerHTML = `\
+    <h1>Miss Vidhi Kumar,<br>will you be my Valentine? \uc0\u55357 \u56469 </h1>\
+    <button class="yes" onclick="finalYes()">Yes \uc0\u10024 </button>\
+    <button class="no" onclick="stepTwo()">No</button>\
+  `;\
+\}\
+\
+function finalYes() \{\
+  music.play();\
+  app.innerHTML = `\
+    <h1>Perfect choice, Miss Vidhi Kumar \uc0\u55357 \u56470 </h1>\
+    <p style="color:#b76e79;font-size:1.1rem;">\
+      Graceful, decisive, and impeccable taste \uc0\u55357 \u56844 \
+    </p>\
+    <button class="yes" onclick="share()">Share the good news \uc0\u55357 \u56492 </button>\
+  `;\
+\}\
+\
+function share() \{\
+  const text = encodeURIComponent(\
+    "I just said YES to being your Valentine \uc0\u55357 \u56470 \u10024 "\
+  );\
+  window.open(`https://wa.me/?text=$\{text\}`, "_blank");\
+\}\
+</script>\
+\
+</body>\
+</html>\
+}
